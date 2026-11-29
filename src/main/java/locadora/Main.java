@@ -16,10 +16,7 @@ import locadora.adicional.SeguroDecorator;
 import locadora.modelo.Aluguel;
 import locadora.modelo.Cliente;
 import locadora.modelo.Veiculo;
-import locadora.tarifa.TarifaDiaria;
-import locadora.tarifa.TarifaSemanal;
-import locadora.tarifa.TarifaProgressiva;
-import locadora.tarifa.TarifaStrategy;
+import locadora.tarifa.*;
 
 public class Main {
 
