@@ -53,6 +53,8 @@ Quantidade de dias: 7
 Escolha a tarifa
 1. Diária
 2. Semanal
+3. Progressiva
+4. Premium
 Opção: 2
 
 Adicionais disponíveis
@@ -98,7 +100,7 @@ Até logo!
 
 ## Patterns utilizados
 
-- **Strategy.** `TarifaStrategy` define o contrato de cálculo. `TarifaDiaria` multiplica o valor da diária pelo número de dias. `TarifaSemanal` aplica um desconto de 10% em aluguéis de sete dias ou mais. `Aluguel` recebe a estratégia escolhida e delega a ela o cálculo do valor base. Assim, o aluguel pode usar diferentes regras de preço sem concentrar essas regras em uma única classe.
+- **Strategy.** `TarifaStrategy` define o contrato de cálculo. `TarifaDiaria` multiplica o valor da diária pelo número de dias. `TarifaSemanal` aplica um desconto de 10% em aluguéis de sete dias ou mais. `TarifaProgressiva` cobra os sete primeiros dias pelo valor cheio e aplica 15% de desconto apenas nos dias excedentes. `TarifaPremium` aplica um acréscimo de 15% para veículos com diária a partir de R$ 140,00. `Aluguel` recebe a estratégia escolhida e delega a ela o cálculo do valor base. Assim, o aluguel pode usar diferentes regras de preço sem concentrar essas regras em uma única classe.
 - **Decorator.** `AluguelComponente` define o contrato de descrição e custo. `AluguelBase` representa o aluguel sem adicionais e fornece a descrição e o custo base. `AdicionalDecorator` mantém uma referência ao componente envolvido. `GpsDecorator` e `SeguroDecorator` acrescentam seus nomes à descrição e somam seus preços ao custo. Isso permite combinar adicionais sem criar uma classe para cada combinação.
 
 O menu lê suas opções das listas `TARIFAS` e `ADICIONAIS` em `Main`. Para disponibilizar uma implementação nova no console, basta acrescentá-la à lista correspondente.
@@ -114,3 +116,9 @@ Conforme informado pela equipe, cada integrante usou o Claude Code para gerar o 
 | 1 | [Nome do integrante 1] | Entidades e Strategy nos pacotes `locadora.modelo` e `locadora.tarifa`. |
 | 2 | [Nome do integrante 2] | Decorator no pacote `locadora.adicional`. |
 | 3 | [Nome do integrante 3] | Menu de console em `locadora.Main` e `README.md`. |
+
+## Contribuição de cada integrante (Parte 2)
+
+| Integrante | Nome | Contribuição |
+| --- | --- | --- |
+| 1 | Rafael Pagnan | Strategy: `TarifaProgressiva` e `TarifaPremium` em `locadora.tarifa` e registro no `Main`. |
