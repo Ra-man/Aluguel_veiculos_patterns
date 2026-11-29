@@ -18,7 +18,7 @@ import locadora.modelo.Cliente;
 import locadora.modelo.Veiculo;
 import locadora.tarifa.TarifaDiaria;
 import locadora.tarifa.TarifaSemanal;
-import locadora.tarifa.TarifaMensal;
+import locadora.tarifa.TarifaProgressiva;
 import locadora.tarifa.TarifaStrategy;
 
 public class Main {
@@ -28,7 +28,7 @@ public class Main {
     private static final List<TarifaStrategy> TARIFAS = List.of(
             new TarifaDiaria(),
             new TarifaSemanal(),
-            new TarifaMensal(),
+            new TarifaProgressiva(),
             new TarifaPremium()
             );
 
